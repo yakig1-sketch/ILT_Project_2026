@@ -17,3 +17,5 @@ web image (`infra/cloud/ilt.Dockerfile`). Static files only, no build step: `ind
 After a change to `landing.css` or `landing.js`, raise the `?v=` number where `index.html` loads them, so Cloudflare and browsers fetch the new file.
 
 Try it locally: `python3 -m http.server 5180 --directory apps/landing`, then open http://127.0.0.1:5180/.
+
+**A copy on Google Sites.** `python3 apps/landing/make-embed.py out.html` builds one self-contained HTML file (stylesheet, script, photo and logos inside; links to https://beta.ilt.network, opened in a new tab). Paste its contents into a Google Sites **Embed** block (Embed code), shown as a full-page embed. Run it again and paste again after each change to the page.
