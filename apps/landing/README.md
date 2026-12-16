@@ -18,6 +18,6 @@ After a change to `landing.css` or `landing.js`, raise the `?v=` number where `i
 
 Try it locally: `python3 -m http.server 5180 --directory apps/landing`, then open http://127.0.0.1:5180/.
 
-**Terms of Use and Privacy Statement** are in `legal/` (English and Hebrew; Japanese readers get the English), linked from the footer. They are drafts for legal review.
+**Terms of Use, Privacy Statement and Accessibility Statement** are in `legal/` (English and Hebrew; Japanese readers get the English), linked from the footer. They are drafts for legal review.
 
 **A copy on Google Sites.** `python3 apps/landing/make-embed.py out.html` builds one self-contained HTML file (stylesheet, script, photo and logos inside; links to https://beta.ilt.network, opened in a new tab). Paste its contents into a Google Sites **Embed** block (Embed code), shown as a full-page embed. Run it again and paste again after each change to the page.

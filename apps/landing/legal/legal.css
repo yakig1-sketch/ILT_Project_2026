@@ -1,5 +1,5 @@
 /* ILT legal pages: the landing page's colours, a readable single column. */
-:root { --ink:#16324f; --amber:#d97706; --sky:#0369a1; --paper:#faf8f4; --text:#1e293b; --muted:#64748b; --line:#e2e8f0; }
+:root { --ink:#16324f; --amber:#d97706; --sky:#0369a1; --paper:#faf8f4; --text:#1e293b; --muted:#5b6b80; --line:#e2e8f0; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--text); font: 16px/1.65 Inter, "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
 html[lang="he"] body { font-family: Heebo, "Segoe UI", Arial, sans-serif; }
