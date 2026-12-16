@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Statement · ILT System</title>
+<link rel="stylesheet" href="legal.css">
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+  <a class="home" href="../"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5 L16 12 L8 19"/><circle cx="8" cy="5" r="1.5" fill="#fff"/><circle cx="16" cy="12" r="1.5" fill="#fff"/><circle cx="8" cy="19" r="1.5" fill="#fff"/></svg></span>ILT System</a>
+  <a class="other" href="eula.html">Terms of Use</a>
+  <a class="other" href="privacy-he.html" lang="he">עברית</a>
+</div></div>
+<main>
+<h1>Privacy Statement</h1>
+<p class="meta">Invented Letter Task (ILT) System · Version 1.0 · 16 December 2026</p>
+<p class="draft"><strong>Draft for legal review.</strong> This text has not yet been reviewed by a lawyer or a data protection officer.</p>
+
+<div class="summary">
+<h2>In short</h2>
+<ul>
+  <li>Children are identified only by a <strong>study code</strong>. The System stores no names, ID numbers or initials.</li>
+  <li>The System records how a child writes with a pen on a tablet, to measure learning of a new motor skill.</li>
+  <li>Every consent option starts <strong>off</strong>: research use, hand video and open-science sharing happen only with the parents' consent.</li>
+  <li>Analysts see only de-identified data. Every action in the System is logged.</li>
+  <li>We do not sell data, show ads or use tracking or analytics tools.</li>
+</ul>
+</div>
+
+<h2>1. Who is responsible</h2>
+<p>The ILT System is open-source software. Each installation is run by an institution: a school, clinic, university or research group. <strong>That institution is responsible for the data collected in its installation</strong> (the "data controller"), including the parents' consent and the ethics approval. Questions about a child's data should go first to the institution or professional who ran the sessions.</p>
+<p>The beta environment at <span class="ltr">beta.ilt.network</span> is run by the ILT project for invited testers, with test data only. For the beta, and for this website, the ILT project is responsible: <a href="mailto:yakig@penflow.com">yakig@penflow.com</a>.</p>
+
+<h2>2. Data about children (participants)</h2>
+<table>
+  <tr><th>What</th><th>Details</th></tr>
+  <tr><td>Study code</td><td>The only identifier. The list linking codes to children is kept by the research or clinical team outside the System.</td></tr>
+  <tr><td>Background details</td><td>Domain and region, grade, gender, socio-economic group, dominant hand, and birth month and year (not the full date of birth).</td></tr>
+  <tr><td>School</td><td>Stored only as a protected code (a keyed hash), not as a name.</td></tr>
+  <tr><td>Consent record</td><td>Consent form version and date, and the three permissions: research use, hand video, open-science sharing. All start off.</td></tr>
+  <tr><td>Handwriting data</td><td>Pen samples while the child writes: position, pressure, tilt, the pen's movement just above the screen, and timing. From these the System computes speed, accuracy, pen lifts and scores.</td></tr>
+  <tr><td>Session records</td><td>Session type and date, steps, scores, evaluator marks on intervention sheets, and timed paper notebook pages.</td></tr>
+  <tr><td>Hand video (optional)</td><td>Only when the system setting allows it <strong>and</strong> the parents consented: the hands and the page, no face and no sound. It is off by default and is not used in the beta.</td></tr>
+</table>
+<p>We do not collect children's names, ID numbers, initials, photographs of faces, addresses or full dates of birth. Children do not have accounts and do not enter personal details.</p>
+
+<h2>3. Data about staff users</h2>
+<ul>
+  <li><strong>Account:</strong> name, email address, role, and the domain or region you work in. Passwords and Research Director PINs are stored only as secure hashes.</li>
+  <li><strong>Activity log:</strong> every sign-in, failed sign-in and action in the System is recorded with its time, user, role and device, and kept in an append-only log for security, accountability and research integrity.</li>
+  <li><strong>Network address:</strong> used to limit repeated wrong sign-in or pairing attempts, and recorded in the log.</li>
+  <li><strong>Beta sign-in:</strong> Cloudflare Access sends a one-time code to your invited email address and sets a sign-in cookie for 24 hours.</li>
+</ul>
+
+<h2>4. Your browser</h2>
+<p>The System does not use advertising or analytics cookies, and it does not track you across websites. It stores a few items in your browser:</p>
+<ul>
+  <li>your sign-in to the staff apps, kept only until you close the browser tab;</li>
+  <li>preferences: language, colour theme, help language and screen settings;</li>
+  <li>on a child's tablet: the session pairing and the screen calibration;</li>
+  <li>in the beta, Cloudflare's sign-in cookie.</li>
+</ul>
+
+<h2>5. Why the data is used</h2>
+<ul>
+  <li><strong>Screening and intervention:</strong> to run sessions, score the child's writing and support the intervention program, as agreed with the parents.</li>
+  <li><strong>Research:</strong> only when the institution has a valid ethics approval, the parents consented to research use, and research sessions are enabled. Research data is analysed without identifying details.</li>
+  <li><strong>Security and accountability:</strong> to protect accounts and data and to keep a reliable record of what was done.</li>
+  <li><strong>Improving the System:</strong> the beta's test data and the testers' feedback.</li>
+</ul>
+<p>Under the Israeli Protection of Privacy Law, and the GDPR where it applies, the legal basis is the parents' consent, the institution's educational or clinical task, and, for research, the consent together with the ethics approval.</p>
+
+<h2>6. Who can see the data</h2>
+<ul>
+  <li><strong>Evaluators and researchers</strong> of the institution, according to their role and region.</li>
+  <li><strong>Analysts</strong> see only de-identified data of completed research sessions with research consent.</li>
+  <li><strong>System administrators</strong> manage accounts, settings and the log.</li>
+  <li><strong>Service providers</strong> that host an installation, for example the hosting company, and for the beta Cloudflare, which provides secure access. They process data only to provide their service.</li>
+  <li><strong>Open science:</strong> de-identified data is shared publicly only with the parents' consent to open-science sharing, which is off by default.</li>
+</ul>
+<p>We never sell data or use it for advertising. We disclose data only when the law requires it.</p>
+
+<h2>7. How the data is protected</h2>
+<ul>
+  <li>Encrypted connections (HTTPS); in the beta, access only for invited email addresses.</li>
+  <li>Personal accounts, roles, and a Research Director PIN for clinical changes.</li>
+  <li>No direct identifiers; school stored as a protected code; de-identified data for analysts.</li>
+  <li>An append-only log of every action.</li>
+  <li>Locks after repeated wrong sign-in or tablet pairing attempts.</li>
+</ul>
+
+<h2>8. How long data is kept</h2>
+<p>Each institution keeps participant data for the period set by its research protocol, ethics approval and policies, and deletes it afterwards. Beta test data will be deleted when the beta ends. Staff accounts are kept while they are active; the log is kept as long as the data it documents.</p>
+
+<h2>9. Your rights</h2>
+<p>Parents and guardians may ask to see or correct their child's data, withdraw consent for research use, hand video or open-science sharing, or ask for deletion, as the law and the research protocol allow. Please contact the institution that ran the sessions. Staff users may contact their system administrator, or us for the beta. You may also complain to the Privacy Protection Authority in Israel or, where the GDPR applies, to your data protection authority.</p>
+
+<h2>10. Where the data is stored</h2>
+<p>Each installation stores data where the institution runs it: on its own server or in a cloud chosen by the institution. The beta's server is in Israel; access to it passes through Cloudflare's worldwide network.</p>
+
+<h2>11. Changes</h2>
+<p>We may update this statement. The version and date at the top will change, and significant changes will be announced on the landing page.</p>
+
+<h2>12. Contact</h2>
+<p>ILT Open-Source Initiative · <a href="mailto:yakig@penflow.com">yakig@penflow.com</a></p>
+</main>
+<footer><div>© 2026 Invented Letter Task (ILT) Open-Source Initiative · <a href="eula.html">Terms of Use</a> · <a href="../">Home</a></div></footer>
+</body>
+</html>

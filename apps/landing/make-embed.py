@@ -24,6 +24,8 @@ for path in ['/cockpit/admin', '/cockpit/', '/analyst/', '/tablet/']:
     html = html.replace(f'href="{path}"', f'href="{BASE}{path}"')
 html = html.replace('href="/cockpit/help/en/index.html"', f'href="{BASE}/cockpit/help/en/index.html"')
 js = js.replace("'/cockpit/help/' + t.guides", f"'{BASE}/cockpit/help/' + t.guides")
+js = js.replace("'legal/eula' + t.legal", f"'{BASE}/legal/eula' + t.legal").replace("'legal/privacy' + t.legal", f"'{BASE}/legal/privacy' + t.legal")
+html = html.replace('href="legal/', f'href="{BASE}/legal/')
 # The brand link stays on the page; every other link opens in a new tab.
 html = html.replace('<a class="brand" href="./"', '<a class="brand" href="#" target="_self"')
 html = html.replace('<link rel="stylesheet"', '<base target="_blank">\n  <link rel="stylesheet"', 1)
