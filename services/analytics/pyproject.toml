@@ -1,5 +1,6 @@
 [project]
 name = "ilt-analytics"
+license = "AGPL-3.0-or-later"
 version = "0.1.0"
 description = "ILT analytics service: kinematics, research exports, legacy import"
 requires-python = ">=3.12,<3.13"
@@ -19,7 +20,7 @@ dependencies = [
 dev = ["pytest>=8.3", "httpx>=0.27"]
 
 [build-system]
-requires = ["setuptools>=75"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]

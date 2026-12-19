@@ -74,4 +74,7 @@ Python analytics (from `services/analytics`, in a virtual environment): `pip ins
 
 ## License
 
-To be decided.
+- **Code:** GNU Affero General Public License v3.0 or later ([`LICENSE`](LICENSE)). If you run a changed version for others over a network, you must offer them its source code.
+- **Content** (user guides, intro videos, brochure, specifications): Creative Commons Attribution 4.0 ([`LICENSES/CC-BY-4.0.txt`](LICENSES/CC-BY-4.0.txt)).
+- **Name and logo:** not licensed; see [`TRADEMARKS.md`](TRADEMARKS.md).
+- Material by others (published papers, research-team materials, sample pages, sponsorship correspondence) keeps its own terms. The full list is in [`NOTICE.md`](NOTICE.md).

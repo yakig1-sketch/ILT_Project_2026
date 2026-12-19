@@ -1,5 +1,6 @@
 {
   "name": "ilt-research-system",
+  "license": "AGPL-3.0-or-later",
   "private": true,
   "description": "ILT Research System: Invented Letter Task handwriting assessment and intervention platform",
   "packageManager": "pnpm@9.15.9",
