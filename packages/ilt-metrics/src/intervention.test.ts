@@ -1,12 +1,15 @@
 // Intervention sheet marks (DDD §8.7) on the ה letter sheet: row 1 dots, order and lifts; row 2's
 // start point; row 3 left to the evaluator, with the similarity hint.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { CanvasGeometry, LetterCell, ScoringProfile } from '@ilt/template-schemas';
 import { synthBlock, type LetterSpec } from './fixtures.js';
 import { liftsAllowed, sheetAccuracy, suggestSheetMarks } from './intervention.js';
 
-const HE = JSON.parse(readFileSync(new URL('../../../Documents/05_Measures/Intervention_Letters/LETTER_HE_HE.json', import.meta.url), 'utf8')) as {
+// The research team's letter sheet; the public repository does not carry it, and these tests are then skipped.
+const HE_FILE = new URL('../../../Documents/05_Measures/Intervention_Letters/LETTER_HE_HE.json', import.meta.url);
+const HAS_HE = existsSync(HE_FILE);
+const HE = (HAS_HE ? JSON.parse(readFileSync(HE_FILE, 'utf8')) : { geometry: { boxes: [], letters: [] }, profile: { fill_order: [] } }) as {
   geometry: CanvasGeometry; profile: ScoringProfile;
 };
 const { geometry, profile } = HE;
@@ -19,7 +22,7 @@ const sheet = (specs: Partial<Record<number, LetterSpec>>) =>
 const all = (f: (id: number) => LetterSpec | undefined) => Object.fromEntries(profile.fill_order.map((id) => [id, f(id)]));
 const markOf = (marks: ReturnType<typeof suggestSheetMarks>, id: number) => marks.find((m) => m.box_id === id)!;
 
-describe('intervention sheet marks', () => {
+describe.skipIf(!HAS_HE)('intervention sheet marks', () => {
   it('suggests ✓ for rows 1 and 2 written like the model, and leaves row 3 to the evaluator', () => {
     const marks = suggestSheetMarks(sheet(all(model)), geometry, profile);
     expect(marks).toHaveLength(15);

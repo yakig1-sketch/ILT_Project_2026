@@ -1,6 +1,6 @@
 // Seeds reference data and dev accounts (DDD §10). Idempotent: safe to run again.
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { CreateBucketCommand, HeadBucketCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { hash } from '@node-rs/argon2';
 import pg from 'pg';
@@ -123,6 +123,11 @@ async function seedCanvases(): Promise<void> {
 /** The measured letter sheets, checked against the canvas and profile schemas. */
 function loadLetterCanvases() {
   const dir = `${REPO_ROOT}${LETTERS_DIR}`;
+  // The letter sheets are the research team's material: the public repository does not carry them.
+  if (!existsSync(dir)) {
+    console.log(`No intervention letter sheets (${LETTERS_DIR} is missing): skipped`);
+    return [];
+  }
   return readdirSync(dir).filter((f) => f.endsWith('.json')).sort((a, b) => LETTER_ORDER.indexOf(a) - LETTER_ORDER.indexOf(b)).map((f) => {
     const raw = JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')) as { code: string; name_he: string; name_en: string; geometry: unknown; profile: unknown };
     const geometry = CanvasGeometrySchema.parse(raw.geometry);
@@ -149,6 +154,11 @@ async function seedVideos(): Promise<void> {
     // Each version is added once; a newer one replaces the Active video and the older is kept as Retired.
     const exists = await client.query('SELECT 1 FROM instruction_videos WHERE video_key = $1 AND language_code = $2 AND version >= $3', [v.key, v.lang, v.version]);
     if (exists.rowCount) continue;
+    // A video the repository does not carry (the public copy leaves some out) is skipped: its steps are skipped too.
+    if (!existsSync(`${REPO_ROOT}${v.file}`)) {
+      console.log(`Video ${v.key}/${v.lang} not in this repository (${v.file}): skipped`);
+      continue;
+    }
     const body = readFileSync(`${REPO_ROOT}${v.file}`);
     if (body.subarray(0, 40).toString('utf8').startsWith('version https://git-lfs')) {
       throw new Error(`${v.file} is a Git LFS pointer; run "git lfs pull" first`);

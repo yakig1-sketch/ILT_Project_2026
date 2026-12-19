@@ -3,7 +3,7 @@
 // tablet (time and pen lifts only until sheet scoring), and the Dispatch Console's programme data.
 // Runs only when TEST_DATABASE_URL (the ilt_app role) is set.
 import { createHash, randomUUID } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { hash } from '@node-rs/argon2';
 import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -16,11 +16,14 @@ import { letterVideoKey } from './routes/sessions.js';
 import { Client, isEvent } from './ws-client.test-support.js';
 
 const DB_URL = process.env.TEST_DATABASE_URL;
-const LETTER = JSON.parse(readFileSync(new URL('../../../Documents/05_Measures/Intervention_Letters/LETTER_HE_HE.json', import.meta.url), 'utf8')) as {
+// The research team's letter sheet; the public repository does not carry it, and the test is then skipped.
+const LETTER_FILE = new URL('../../../Documents/05_Measures/Intervention_Letters/LETTER_HE_HE.json', import.meta.url);
+const HAS_LETTER = existsSync(LETTER_FILE);
+const LETTER = (HAS_LETTER ? JSON.parse(readFileSync(LETTER_FILE, 'utf8')) : null) as {
   geometry: CanvasGeometry; profile: ScoringProfile;
 };
 
-describe.skipIf(!DB_URL)('Phase 5b intervention sessions against the database', () => {
+describe.skipIf(!DB_URL || !HAS_LETTER)('Phase 5b intervention sessions against the database', () => {
   const pool = new pg.Pool({ connectionString: DB_URL });
   let app: Awaited<ReturnType<typeof buildApp>>;
   let base = '';

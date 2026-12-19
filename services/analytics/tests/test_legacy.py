@@ -1,12 +1,16 @@
 import base64
 from pathlib import Path
 
+import pytest
+
 from fastapi.testclient import TestClient
 
 from ilt_analytics.legacy import detect_measure, merge, parse_file
 from ilt_analytics.main import app
 
 SAMPLES = Path(__file__).resolve().parents[3] / "Documents" / "05_Measures" / "Samples"
+# Sample files from the previous application: the public repository does not carry them.
+needs_samples = pytest.mark.skipif(not SAMPLES.exists(), reason="sample files from the previous application are not in this repository")
 FILES = {
     "HAND_RAISES": "Hands Raises sample for program.xls",
     "SEGMENT_WIDTH": "Segment width sample.xls",
@@ -25,6 +29,7 @@ def test_detects_the_measure_from_the_sheet_or_file_name():
     assert detect_measure("Sheet1", "results.xls") is None
 
 
+@needs_samples
 def test_reads_every_sample_file():
     for measure, name in FILES.items():
         f = parse_file(name, (SAMPLES / name).read_bytes())
@@ -37,6 +42,7 @@ def test_reads_every_sample_file():
     assert child["values"][1] == 16 and child["values"][2] == 16
 
 
+@needs_samples
 def test_merges_the_measures_of_each_child():
     parsed = [parse_file(n, (SAMPLES / n).read_bytes()) for n in FILES.values()]
     m = merge(parsed)
@@ -57,6 +63,7 @@ def test_a_file_that_is_not_xls_is_reported():
     assert f["error"].startswith("not_xls")
 
 
+@needs_samples
 def test_parse_endpoint_reports_files_children_and_a_measure_given_twice():
     c = TestClient(app)
     files = [{"name": n, "content_base64": base64.b64encode((SAMPLES / n).read_bytes()).decode()} for n in (FILES["TOTAL_TIME"], FILES["AIR_TIME"])]

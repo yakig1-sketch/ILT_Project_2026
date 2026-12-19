@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import {
@@ -20,10 +20,14 @@ import {
 const geometryFile = fileURLToPath(
   new URL('../../../Documents/05_Measures/ILT_Day1_Grid_Geometry.json', import.meta.url),
 );
-const measured = JSON.parse(readFileSync(geometryFile, 'utf8'));
+// The measured sheet and the letter sheets are the research team's material: the public repository does not
+// carry them, and the tests that compare against them are then skipped.
+const HAS_MEASURED = existsSync(geometryFile);
+const measured = HAS_MEASURED ? JSON.parse(readFileSync(geometryFile, 'utf8')) : null;
+const HAS_LETTERS = existsSync(fileURLToPath(new URL('../../../Documents/05_Measures/Intervention_Letters', import.meta.url)));
 const DTH_A116_SCREEN = { width_mm: 242, height_mm: 158 };
 
-describe('ILT seed canvas', () => {
+describe.skipIf(!HAS_MEASURED)('ILT seed canvas', () => {
   it('matches the measured 35 x 25 mm sheet (geometry v3)', () => {
     expect(measured.version).toBe(3);
     const g = CanvasGeometrySchema.parse(ILT_GRID_GEOMETRY);
@@ -70,7 +74,7 @@ describe('ILT seed canvas', () => {
   });
 });
 
-describe('intervention letter sheets (Phase 5a, measured from the clinical team\'s PDFs)', () => {
+describe.skipIf(!HAS_LETTERS)('intervention letter sheets (Phase 5a, measured from the clinical team\'s PDFs)', () => {
   const load = (code: string) => {
     const raw = JSON.parse(readFileSync(fileURLToPath(new URL(`../../../Documents/05_Measures/Intervention_Letters/${code}.json`, import.meta.url)), 'utf8'));
     return { geometry: CanvasGeometrySchema.parse(raw.geometry), profile: ScoringProfileSchema.parse(raw.profile) };
